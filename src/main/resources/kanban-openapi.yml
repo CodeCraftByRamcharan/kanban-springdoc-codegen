@@ -1,0 +1,199 @@
+openapi: 3.0.3
+info:
+  title: Kanban Board API
+  version: "1.0.0"
+  description: Simple Kanban API (Boards -> Lists -> Cards). Generated server uses springdoc annotations.
+servers:
+  - url: http://localhost:8080
+    description: Local server
+
+tags:
+  - name: Board
+    description: Board operations
+  - name: List
+    description: List / Column operations
+  - name: Card
+    description: Card / Task operations
+
+paths:
+  /boards:
+    get:
+      tags: [Board]
+      summary: Get all boards
+      operationId: getBoards
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Board'
+    post:
+      tags: [Board]
+      summary: Create board
+      operationId: createBoard
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BoardInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Board'
+
+  /boards/{boardId}/lists:
+    post:
+      tags: [List]
+      summary: Create list in a board
+      operationId: createList
+      parameters:
+        - name: boardId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ListInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/List'
+
+  /lists/{listId}/cards:
+    post:
+      tags: [Card]
+      summary: Create card in a list
+      operationId: createCard
+      parameters:
+        - name: listId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Card'
+
+  /cards/{cardId}:
+    get:
+      tags: [Card]
+      summary: Get card by id
+      operationId: getCard
+      parameters:
+        - name: cardId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Card'
+        '404':
+          description: Not found
+
+components:
+  schemas:
+    Board:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name]
+
+    BoardInput:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+      required: [name]
+
+    List:
+      type: object
+      properties:
+        id:
+          type: string
+        boardId:
+          type: string
+        name:
+          type: string
+        position:
+          type: integer
+      required: [id, boardId, name]
+
+    ListInput:
+      type: object
+      properties:
+        name:
+          type: string
+        position:
+          type: integer
+      required: [name]
+
+    Card:
+      type: object
+      properties:
+        id:
+          type: string
+        listId:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [TODO, IN_PROGRESS, DONE]
+        assignee:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, listId, title, status]
+
+    CardInput:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        assignee:
+          type: string
+      required: [title]

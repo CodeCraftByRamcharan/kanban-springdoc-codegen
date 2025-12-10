@@ -1,0 +1,12 @@
+README.md
+pom.xml
+src/main/java/com/example/codegen/api/ApiUtil.java
+src/main/java/com/example/codegen/api/BoardsApi.java
+src/main/java/com/example/codegen/api/CardsApi.java
+src/main/java/com/example/codegen/api/ListsApi.java
+src/main/java/com/example/codegen/model/Board.java
+src/main/java/com/example/codegen/model/BoardInput.java
+src/main/java/com/example/codegen/model/Card.java
+src/main/java/com/example/codegen/model/CardInput.java
+src/main/java/com/example/codegen/model/ListInput.java
+src/main/java/com/example/codegen/model/ModelList.java
